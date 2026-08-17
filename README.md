@@ -1,4 +1,4 @@
-# Dominos Mobile Automation Framework
+# Mobile Automation Framework
 
 Appium + Java + TestNG + Maven + ExtentReports framework automating the
 Dominos Android app order-placement flow:
@@ -7,9 +7,7 @@ Dominos Android app order-placement flow:
 
 ---
 
-## 1. Why the framework is structured this way
-
-| Goal (from the assignment) | How it's addressed |
+## 1.Goal (from the assignment) | How it's addressed |
 |---|---|
 | Framework design | Screen Object Model (`screens/`) + centralised driver/config/reporting (`driver/`, `config/`, `reporting/`) |
 | Maintainability | One `BaseScreen` holds all reusable actions (click, sendKeys, wait, swipe) so a UI change only needs a locator update, not a rewrite |
@@ -91,6 +89,26 @@ against a new app.
 
 ## 5. Execution steps
 
+appium-doctor output should be like this 
+appium-doctor
+info AppiumDoctor Appium Doctor v.1.16.0
+info AppiumDoctor ### Diagnostic for necessary dependencies starting ###
+info AppiumDoctor  ✔ The Node.js binary was found at: /opt/homebrew/bin/node
+info AppiumDoctor  ✔ Node version is 22.23.1
+info AppiumDoctor  ✔ Xcode is installed at: /Applications/Xcode.app/Contents/Developer
+info AppiumDoctor  ✔ Xcode Command Line Tools are installed in: /Applications/Xcode.app/Contents/Developer
+info AppiumDoctor  ✔ DevToolsSecurity is enabled.
+info AppiumDoctor  ✔ The Authorization DB is set up properly.
+info AppiumDoctor  ✔ Carthage was found at: /opt/homebrew/bin/carthage. Installed version is: 0.39.1
+info AppiumDoctor  ✔ HOME is set to: /Users/ayush.kulshrestha
+info AppiumDoctor  ✔ ANDROID_HOME is set to: /Users/ayush.kulshrestha/Library/Android/sdk
+info AppiumDoctor  ✔ JAVA_HOME is set to: /Library/Java/JavaVirtualMachines/jdk-17.0.4.jdk/Contents/Home
+info AppiumDoctor    Checking adb, android, emulator
+info AppiumDoctor      'adb' is in /Users/ayush.kulshrestha/Library/Android/sdk/platform-tools/adb
+info AppiumDoctor      'android' is in /Users/ayush.kulshrestha/Library/Android/sdk/tools/android
+info AppiumDoctor      'emulator' is in /Users/ayush.kulshrestha/Library/Android/sdk/emulator/emulator
+info AppiumDoctor  ✔ adb, android, emulator exist: /Users/ayush.kulshrestha/Library/Android/sdk
+info AppiumDoctor  ✔ 'bin' subfolder exists under '/Library/Java/JavaVirtualMachines/jdk-17.0.4.jdk/Contents/Home'
 ```bash
 # from the project root
 mvn clean test
@@ -155,9 +173,7 @@ the table above.
   same test node, so a test that only passes on retry is visible with its
   full attempt history — not silently marked green — matching the flaky-test
   strategy from Part 1.
-- **Parallel execution**: the driver and report are both thread-local, so
-  this same code is already safe to run in parallel once more test classes
-  are added — nothing needs to change structurally.
+
 
 ---
 
