@@ -57,7 +57,7 @@ dominos-mobile-automation/
 3. **Android SDK + emulator** (via Android Studio), or a real device with
    USB debugging enabled. Confirm it's visible:
    ```bash
-   adb devices
+   adb devices what ever the emulator you have to put in "deviceName" in config.properties 
    ```
 4. The **Dominos APK** — place it at `apps/dominos.apk`.
 
