@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dominos Mobile Automation Report (SAMPLE)</title>
+<style>
+  :root{
+    --accent:#3f51b5; --pass:#2e7d32; --fail:#c62828; --skip:#f9a825;
+    --bg:#f4f5f7; --card:#ffffff; --muted:#6b7280; --border:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:Segoe UI, Roboto, Arial, sans-serif; background:var(--bg); margin:0; color:#1f2430;}
+  .banner{background:#c62828; color:#fff; text-align:center; padding:8px; font-size:13px; font-weight:600;}
+  header{background:var(--accent); color:#fff; padding:22px 32px;}
+  header h1{margin:0; font-size:22px;}
+  header p{margin:4px 0 0; opacity:.85; font-size:13px;}
+  .container{max-width:1100px; margin:24px auto; padding:0 20px;}
+  .summary-grid{display:flex; gap:16px; margin-bottom:24px; flex-wrap:wrap;}
+  .stat-card{flex:1; min-width:150px; background:var(--card); border-radius:10px; padding:16px 20px; box-shadow:0 1px 3px rgba(0,0,0,.08);}
+  .stat-card .num{font-size:28px; font-weight:700;}
+  .stat-card .label{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+  .stat-card.pass .num{color:var(--pass);}
+  .stat-card.fail .num{color:var(--fail);}
+  .stat-card.skip .num{color:var(--skip);}
+  .sysinfo{background:var(--card); border-radius:10px; padding:16px 20px; margin-bottom:24px; box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:13px;}
+  .sysinfo table{width:100%; border-collapse:collapse;}
+  .sysinfo td{padding:4px 8px; color:var(--muted);}
+  .sysinfo td.k{font-weight:600; color:#1f2430; width:180px;}
+  .test-card{background:var(--card); border-radius:10px; margin-bottom:18px; box-shadow:0 1px 3px rgba(0,0,0,.08); overflow:hidden;}
+  .test-head{display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--border);}
+  .test-head h2{font-size:15px; margin:0;}
+  .test-head .desc{font-size:12px; color:var(--muted); margin-top:2px;}
+  .badge{font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; color:#fff; text-transform:uppercase;}
+  .badge.pass{background:var(--pass);}
+  .badge.fail{background:var(--fail);}
+  .steps{padding:6px 20px 16px;}
+  .step{display:flex; gap:10px; padding:7px 0; border-bottom:1px dashed var(--border); font-size:13px;}
+  .step:last-child{border-bottom:none;}
+  .step .icon{width:18px; height:18px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; font-weight:700; margin-top:1px;}
+  .step .icon.pass{background:var(--pass);}
+  .step .time{color:var(--muted); font-size:11px; margin-left:auto; white-space:nowrap;}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:24px 0 40px;}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  SAMPLE / REFERENCE REPORT — illustrates the expected layout only. This was not produced by an actual test run.
+  Run <code>mvn clean test</code> against a real device to generate the live report.
+</div>
+
+<header>
+  <h1>Dominos Mobile Automation Report</h1>
+  <p>Order Placement — Regression Run &nbsp;|&nbsp; Generated: 16 Aug 2026, 14:32 IST (sample data)</p>
+</header>
+
+<div class="container">
+
+  <div class="summary-grid">
+    <div class="stat-card"><div class="num">1</div><div class="label">Total Tests</div></div>
+    <div class="stat-card pass"><div class="num">1</div><div class="label">Passed</div></div>
+    <div class="stat-card fail"><div class="num">0</div><div class="label">Failed</div></div>
+    <div class="stat-card skip"><div class="num">0</div><div class="label">Skipped</div></div>
+    <div class="stat-card"><div class="num">100%</div><div class="label">Pass Rate</div></div>
+  </div>
+
+  <div class="sysinfo">
+    <table>
+      <tr><td class="k">Platform</td><td>Android</td><td class="k">Automation Tool</td><td>Appium (UiAutomator2)</td></tr>
+      <tr><td class="k">Framework</td><td>Java + TestNG + Maven</td><td class="k">Application</td><td>Dominos</td></tr>
+      <tr><td class="k">Device</td><td>Pixel_6_API_34 (emulator)</td><td class="k">Platform Version</td><td>Android 14.0</td></tr>
+      <tr><td class="k">Max Retries on Failure</td><td>1 (config: retryCount)</td><td class="k"></td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="test-card">
+    <div class="test-head">
+      <div>
+        <h2>shouldPlaceOrderSuccessfully</h2>
+        <div class="desc">Verify a user can log in, search for a product, add it to cart, check out, and receive a successful order confirmation.</div>
+      </div>
+      <span class="badge pass">PASS</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="icon pass">✓</span> Step 1: Application launched successfully <span class="time">14:32:01</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 2: Login successful, Home screen displayed <span class="time">14:32:07</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 3: Search returned results for 'Margherita' <span class="time">14:32:14</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 4: Product 'Margherita Pizza' added to cart <span class="time">14:32:21</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 5: Checkout details verified, payment mode selected <span class="time">14:32:29</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 6: Order placed successfully, Order ID: DP-2026-0816-4471 <span class="time">14:32:38</span></div>
+      <div class="step"><span class="icon pass">✓</span> Test completed successfully <span class="time">14:32:38</span></div>
+    </div>
+  </div>
+
+  <div class="test-card">
+    <div class="test-head">
+      <div>
+        <h2>shouldPlaceOrderSuccessfully <span style="font-weight:400;color:var(--muted);font-size:12px;">(illustrative: same test, on a run where attempt 1 hit a timing issue)</span></h2>
+        <div class="desc">Shows how a retry is recorded — both attempts stay visible in one node, nothing is silently hidden.</div>
+      </div>
+      <span class="badge pass">PASS</span>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="icon pass">✓</span> Step 1: Application launched successfully <span class="time">15:04:01</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 2: Login successful, Home screen displayed <span class="time">15:04:08</span></div>
+      <div class="step" style="color:#c62828;"><span class="icon" style="background:#c62828;">✕</span> Attempt 1 failed - will retry: ElementNotInteractableException on Search results list <span class="time">15:04:19</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 1: Application launched successfully <span class="time">15:04:24</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 2: Login successful, Home screen displayed <span class="time">15:04:30</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 3: Search returned results for 'Margherita' <span class="time">15:04:37</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 4: Product 'Margherita Pizza' added to cart <span class="time">15:04:44</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 5: Checkout details verified, payment mode selected <span class="time">15:04:52</span></div>
+      <div class="step"><span class="icon pass">✓</span> Step 6: Order placed successfully, Order ID: DP-2026-0816-5528 <span class="time">15:05:01</span></div>
+      <div class="step"><span class="icon pass">✓</span> Test passed on retry attempt 2 (previous attempt(s) had failed) <span class="time">15:05:01</span></div>
+    </div>
+  </div>
+
+  <footer>
+    Sample layout generated for submission review — real report path: test-output/ExtentReport/DominosOrderReport.html
+  </footer>
+
+</div>
+</body>
+</html>
